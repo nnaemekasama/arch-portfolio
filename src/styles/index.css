@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables */
+:root {
+  --primary: #0a0a0a;
+  --secondary: #1a1a1a;
+  --accent: #8b7355;
+  --gold: #c9a962;
+  --cream: #f5f5f0;
+  --muted: #6b6b6b;
+  --foreground: #fafafa;
+  --border: #2a2a2a;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-primary text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom selection colors */
+  ::selection {
+    @apply bg-accent/30 text-foreground;
+  }
+
+  /* Focus visible styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-primary;
+  }
+
+  /* Remove autofill styles */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  textarea:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--primary) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    caret-color: var(--foreground) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Smooth scrollbar - refined dark style */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent/50;
+  }
+
+  /* Typography refinements */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Oval frame for gallery images */
+  .oval-frame {
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+  }
+
+  .oval-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .oval-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Oval frame with shadow */
+  .oval-frame-shadow {
+    @apply oval-frame;
+    box-shadow: 0 25px 80px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  .oval-frame-shadow:hover {
+    box-shadow: 0 35px 100px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Gallery text styles */
+  .gallery-title {
+    @apply font-serif text-foreground uppercase tracking-widest-xl;
+  }
+
+  .gallery-subtitle {
+    @apply font-sans text-muted-foreground text-sm tracking-wide;
+  }
+
+  /* Elegant link style */
+  .gallery-link {
+    @apply text-sm uppercase tracking-widest text-foreground/70 hover:text-foreground transition-colors duration-300;
+    text-underline-offset: 4px;
+  }
+
+  .gallery-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Container */
+  .container {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Section styles */
+  .section {
+    @apply py-20 md:py-32;
+  }
+
+  .section-light {
+    @apply bg-cream text-foreground-dark;
+  }
+
+  .section-dark {
+    @apply bg-primary text-foreground;
+  }
+
+  /* Elegant divider */
+  .divider {
+    @apply w-16 h-px bg-accent mx-auto;
+  }
+
+  /* Card styles - gallery aesthetic */
+  .gallery-card {
+    @apply bg-card/50 border border-border rounded-sm;
+    transition: all 0.4s ease;
+  }
+
+  .gallery-card:hover {
+    @apply border-accent/30;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  /* Line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Hide scrollbar */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gallery-specific utilities */
+  .text-gallery {
+    @apply tracking-widest uppercase text-sm;
+  }
+
+  .text-elegant {
+    @apply font-serif italic;
+  }
+
+  /* Aspect ratios */
+  .aspect-oval {
+    aspect-ratio: 3 / 4;
+  }
+
+  .aspect-4\/3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-3\/4 {
+    aspect-ratio: 3 / 4;
+  }
+
+  .aspect-16\/9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Gradient overlays - warm tones */
+  .gradient-overlay-warm {
+    @apply absolute inset-0;
+    background: linear-gradient(
+      to top,
+      rgba(10, 10, 10, 0.9) 0%,
+      transparent 50%
+    );
+  }
+
+  /* Elegant separator */
+  .separator {
+    @apply inline-block w-1 h-1 rounded-full bg-muted-foreground mx-4;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

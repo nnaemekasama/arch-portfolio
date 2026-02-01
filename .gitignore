@@ -1,0 +1,52 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+.out/
+
+# Vite cache
+.vite/
+.cache/
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+.pnpm-debug.log
+.pnp/
+.pnp.js
+*.pem
+
+# Test cache
+jest-cache/
+
+# Optional: lockfiles are generally recommended to commit, so they're not ignored here
